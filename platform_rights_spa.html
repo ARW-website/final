@@ -1,0 +1,1932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PlatformRights — Platform Employment in Kazakhstan</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800;900;1000&display=swap');
+
+:root {
+    --blue: #2d749e;
+    --yellow: #ffb900;
+    --yellow-alt: #ffb000;
+    --red: #ed4148;
+    --black: #080808;
+    --white: #ffffff;
+    --grey: #777777;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: auto;
+}
+
+body {
+    font-family: 'Nunito Sans', Arial, Helvetica, sans-serif;
+    background: var(--blue);
+    color: var(--black);
+    overflow-x: hidden;
+}
+
+/* ===================================
+   PERSISTENT BACKGROUND VIDEO (SPA)
+   Загружается 1 раз для всего сайта
+=================================== */
+.global-background {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: #2d739b;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.global-background video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: blur(0.5px) brightness(0.8);
+    transition: filter 0.3s ease;
+}
+
+body.mode-paper .global-background video {
+    filter: blur(2px) brightness(0.8);
+}
+
+/* ===================================
+   NAVBAR
+=================================== */
+.navbar {
+    position: fixed;
+    z-index: 1000;
+    top: 18px;
+    left: 5%;
+    width: 90%;
+    height: 80px;
+
+    background: white;
+    border: 3px solid var(--black);
+    border-radius: 9px;
+    box-shadow: 5px 5px 0 var(--yellow);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 18px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 1000;
+    letter-spacing: -1px;
+    transition: .5s;
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+}
+
+.logo span {
+    color: var(--yellow);
+}
+
+.logo:hover {
+    color: var(--yellow);
+    font-size: 28px;
+}
+
+.logo:hover span {
+    color: var(--black);
+}
+
+.nav-links {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.nav-links a {
+    color: black;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 900;
+    transition: .2s;
+    align-self: center;
+    cursor: pointer;
+}
+
+.nav-links a:hover,
+.nav-links a.active-route {
+    color: var(--yellow);
+    text-decoration: underline;
+}
+
+.nav-links a:hover {
+    font-size: 21px;
+}
+
+/* ===================================
+   SPA ROUTER CONTAINER
+=================================== */
+#app {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    min-height: 100vh;
+}
+
+.spa-page {
+    display: none;
+    width: 100%;
+}
+
+.spa-page.active {
+    display: block;
+}
+
+.scroll-fade-item {
+    will-change: transform, opacity;
+    transform-origin: center center;
+}
+
+/* ===================================
+   PAGE 1: OVERVIEW / HOME (index_4.html)
+=================================== */
+#page-overview .hero {
+    position: relative;
+    height: 800px;
+    display: flex;
+    align-items: flex-start;
+    padding: 95px 6% 45px;
+}
+
+#page-overview .hero > div {
+    position: relative;
+    z-index: 1;
+}
+
+#page-overview .hero h1 {
+    margin-top: 75px;
+    font-size: 80px;
+    line-height: 1.4;
+    font-weight: 1000;
+    letter-spacing: -1px;
+}
+
+#page-overview .hero-yellow {
+    display: inline-block;
+    color: var(--yellow);
+    -webkit-text-stroke: 7px var(--black);
+    paint-order: stroke fill;
+    text-shadow: 10px 10px 0 var(--black);
+}
+
+#page-overview .hero-highlight {
+    display: inline-block;
+    background: white;
+    color: var(--black);
+    border: 4px solid var(--black);
+    border-radius: 10px;
+    padding: 0px 8px 2px;
+    box-shadow: 10px 10px 0 var(--yellow);
+    transform-origin: center;
+    max-width: 100%;
+}
+
+.hero-step-1,
+.hero-step-2,
+.hero-step-3 {
+    animation: focusPulse 3s ease-in-out infinite;
+}
+
+.hero-step-1 { animation-delay: -1s; }
+.hero-step-2 { animation-delay: -0.5s; }
+.hero-step-3 { animation-delay: 0s; }
+
+@keyframes focusPulse {
+    0%, 100% { transform: scale(1); }
+    15% { transform: scale(1.05); }
+    30% { transform: scale(1); }
+}
+
+#page-overview .legal-note {
+    display: block;
+    margin-top: 14px;
+    font-size: 50px;
+    font-weight: 1000;
+    color: var(--white);
+    -webkit-text-stroke: 10px var(--black);
+    paint-order: stroke fill;
+    text-shadow: 10px 10px 0 var(--black);
+    z-index: 10;
+    position: relative;
+}
+
+#page-overview .importance {
+    background-color: #fafafa;
+    background-image: radial-gradient(#bdbdbd 1px, transparent 1px);
+    background-size: 10px 10px;
+    padding: 25px 5% 45px;
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+}
+
+#page-overview .imp-intro {
+    font-size: 55px;
+    line-height: 1.08;
+    font-weight: 1000;
+    color: var(--yellow);
+    -webkit-text-stroke: 8px var(--black);
+    paint-order: stroke fill;
+    text-shadow: 8px 8px 0 var(--black);
+    margin: 0 auto;
+    max-width: 1300px;
+    width: 100%;
+}
+
+#page-overview .materials {
+    padding: 20px 5%;
+    position: relative;
+}
+
+#page-overview .materials-layout {
+    display: flex;
+    margin: 0 auto;
+    width: 80%;
+    justify-content: space-between;
+    position: relative;
+    z-index: 2;
+}
+
+#page-overview .posts-column {
+    display: flex;
+    flex-direction: column;
+    width: 65%;
+}
+
+#page-overview .poscolhed {
+    margin-top: 20px;
+    font-size: 65px;
+    font-weight: 1000;
+    color: var(--yellow);
+    -webkit-text-stroke: 5px var(--black);
+    paint-order: stroke fill;
+    text-shadow: 6px 6px 0 var(--black);
+    margin-bottom: 16px;
+}
+
+#page-overview .post {
+    background: white;
+    border: 3px solid var(--black);
+    border-radius: 9px;
+    box-shadow: 7px 7px 0 var(--black);
+    padding: 14px;
+    min-height: 245px;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 24px;
+    transition: 0.35s;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+#page-overview .post:hover {
+    transform: scale(1.05);
+    box-shadow: 10px 10px 0 var(--yellow);
+}
+
+#page-overview .post-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--yellow);
+    font-size: 20px;
+    font-weight: 1000;
+}
+
+#page-overview .post-time {
+    color: var(--grey);
+}
+
+#page-overview .post h2 {
+    font-size: 50px;
+    line-height: 1.05;
+    font-weight: 1000;
+    margin: 5px 0;
+    color: black;
+}
+
+#page-overview .post-description {
+    font-size: 22px;
+    line-height: 1.15;
+    font-weight: 800;
+    color: #777;
+}
+
+#page-overview .post-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 10px;
+}
+
+#page-overview .post-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+#page-overview .reaction {
+    background: none;
+    border: none;
+    font-size: 23px;
+    cursor: pointer;
+    filter: grayscale(1);
+    transition: .2s;
+    width: 35px;
+}
+
+#page-overview .reaction:hover {
+    transform: scale(1.15);
+}
+
+#page-overview .reaction.active {
+    filter: none;
+    color: var(--red);
+}
+
+#page-overview .comment-form {
+    display: flex;
+    width: 48%;
+}
+
+#page-overview .comment-form input {
+    width: 100%;
+    min-width: 0;
+    border: 2px solid var(--black);
+    outline: none;
+    background: #efefef;
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+#page-overview .comment-form input:focus {
+    outline: 2px solid var(--yellow);
+    background: white;
+}
+
+#page-overview .topics-column {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    width: 30%;
+    margin-top: 88px;
+}
+
+#page-overview .dummy-card {
+    background: var(--yellow);
+    border: 4px solid var(--black);
+    border-radius: 12px;
+    box-shadow: 7px 7px 0 var(--black);
+    padding: 16px;
+    min-height: 320px;
+    display: flex;
+    flex-direction: column;
+}
+
+#page-overview .dummy-card h2 {
+    color: white;
+    font-size: 35px;
+    font-weight: 1000;
+    line-height: 1.1;
+    margin-bottom: 8px;
+    -webkit-text-stroke: 1.5px var(--black);
+    paint-order: stroke fill;
+}
+
+#page-overview .dummy-card p {
+    color: var(--black);
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.25;
+}
+
+#page-overview .stasis {
+    padding: 25px 5% 45px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    background: #ffb900;
+    background-image: radial-gradient(#634800 1px, transparent 1px);
+    background-size: 10px 10px;
+}
+
+#page-overview .stasis > div {
+    background: white;
+    border: 3px solid var(--black);
+    border-radius: 9px;
+    box-shadow: 8px 8px 0 black;
+    color: black;
+    font-weight: 700;
+    font-size: 30px;
+    width: 70%;
+    align-self: center;
+    padding: 25px;
+    text-align: justify;
+}
+
+#page-overview .forum {
+    background-color: #fafafa;
+    background-image: radial-gradient(#bdbdbd 1px, transparent 1px);
+    background-size: 10px 10px;
+    padding: 25px 5% 45px;
+}
+
+#page-overview .forum-intro {
+    text-align: center;
+    font-size: 60px;
+    line-height: 1.08;
+    font-weight: 1000;
+    color: var(--yellow);
+    -webkit-text-stroke: 8px var(--black);
+    paint-order: stroke fill;
+    text-shadow: 8px 8px 0 var(--black);
+    margin: 0 auto 50px;
+    max-width: 1050px;
+}
+
+#page-overview .stakeholder-grid {
+    display: flex;
+    justify-content: center;
+    gap: 75px;
+    flex-wrap: wrap;
+}
+
+#page-overview .stakeholder-card {
+    position: relative;
+    background: white;
+    border: 3px solid var(--black);
+    border-radius: 9px;
+    box-shadow: 8px 8px 0 var(--yellow);
+    min-height: 300px;
+    width: 400px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    transform-origin: center;
+    animation: cardPulse 3s ease-in-out infinite;
+}
+
+#page-overview .stakeholder-card:nth-child(1) { animation-delay: -1s; }
+#page-overview .stakeholder-card:nth-child(2) { animation-delay: -0.5s; }
+#page-overview .stakeholder-card:nth-child(3) { animation-delay: 0s; }
+
+@keyframes cardPulse {
+    0%, 100% { transform: scale(1); }
+    15% { transform: scale(1.06); }
+    30% { transform: scale(1); }
+}
+
+#page-overview .stakeholder-card h2 {
+    font-size: 45px;
+    font-weight: 1000;
+    line-height: 1.05;
+    margin-bottom: 8px;
+}
+
+#page-overview .stakeholder-card p {
+    font-size: 25px;
+    line-height: 1.15;
+    font-weight: 800;
+    color: #777;
+}
+
+#page-overview .card-button {
+    margin-top: auto;
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    background: var(--yellow);
+    border: 2px solid var(--black);
+    border-radius: 4px;
+    box-shadow: 3px 3px 0 var(--black);
+    color: black;
+    font-family: inherit;
+    font-size: 25px;
+    font-weight: 1000;
+    cursor: pointer;
+    transition: .2s;
+    text-align: left;
+}
+
+#page-overview .card-button:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 var(--black);
+}
+
+#page-overview .card-button span {
+    font-size: 22px;
+    line-height: 15px;
+}
+
+#page-overview .revision {
+    padding: 15px 5% 180px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#page-overview .revision h2 {
+    margin: 50px auto 25px;
+    text-align: center;
+    font-size: 60px;
+    line-height: 1.08;
+    font-weight: 1000;
+    color: var(--yellow);
+    -webkit-text-stroke: 8px var(--black);
+    paint-order: stroke fill;
+    text-shadow: 8px 8px 0 var(--black);
+    max-width: 1050px;
+}
+
+#page-overview .revision > div {
+    background: white;
+    border: 3px solid var(--black);
+    border-radius: 9px;
+    box-shadow: 8px 8px 0 black;
+    color: black;
+    font-weight: 700;
+    font-size: 30px;
+    width: 70%;
+    padding: 25px;
+    text-align: justify;
+}
+
+/* ===================================
+   SHARED STYLES FOR PAPER / STAKEHOLDER PAGES
+   (argument, inquiry, workers, platforms, legislators)
+=================================== */
+.paper-view .hero-section {
+    width: 100%;
+    height: 500px;
+    display: flex;
+    align-items: flex-end;
+    padding-bottom: 50px;
+    padding-left: 150px;
+    padding-right: 6%;
+    position: relative;
+    background: transparent;
+    z-index: 1;
+}
+
+.paper-view .hero-section h1 {
+    font-size: 110px;
+    font-weight: 1000;
+    letter-spacing: -4px;
+    line-height: 0.95;
+    color: #ffb000;
+    -webkit-text-stroke: 7px black;
+    paint-order: stroke fill;
+    text-shadow: 10px 10px 0 black;
+}
+
+.paper-view .content-layout {
+    width: 100%;
+    background-color: #e7e7e7;
+    background-image: radial-gradient(#505050 1.5px, transparent 1.5px);
+    background-size: 15px 15px;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 35px;
+    padding: 50px 20px 120px;
+}
+
+.paper-view .toc-column {
+    width: 23%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-right: 50px;
+}
+
+.paper-view .toc-box {
+    width: 100%;
+    margin-bottom: 0;
+    will-change: transform;
+}
+
+.paper-view .toc-box h2 {
+    font-size: 40px;
+    font-weight: 1000;
+}
+
+.paper-view .toc-links {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.paper-view .toc-links a {
+    color: #080808;
+    text-decoration: none;
+    font-size: 22px;
+    line-height: 1.4;
+    font-weight: 700;
+    transition: .2s;
+    cursor: pointer;
+}
+
+.paper-view .toc-links a:hover {
+    color: #ffb000;
+    transform: translateX(5px);
+}
+
+.paper-view .paper-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    width: 58%;
+    max-width: 900px;
+}
+
+.paper-view .paper-column .text-container {
+    width: 100%;
+    max-width: 900px;
+}
+
+.paper-view .text-container {
+    width: 100%;
+    max-width: 900px;
+    display: flex;
+    flex-direction: column;
+    padding: 35px;
+    background: white;
+    border: 3px solid black;
+    border-radius: 15px;
+    box-shadow: 15px 15px 0 #ffb000;
+    gap: 35px;
+    margin-bottom: 75px;
+}
+
+.paper-view .spanchik {
+    color: #ffb000;
+    background-color: #ffedc6;
+    display: inline-block;
+    border-radius: 11px;
+    padding: 0 7px;
+    transition: 0.3s;
+}
+
+.paper-view .spanchik:hover {
+    font-size: 25px;
+    color: #fff;
+    background-color: #ffb000;
+}
+
+.paper-view .titlespan {
+    color: #ffb000;
+    font-size: 28px;
+    font-weight: 900;
+}
+
+.paper-view .text-container p {
+    font-size: 22px;
+    line-height: 1.65;
+    font-weight: 600;
+    transform-origin: center center;
+    will-change: opacity, transform;
+    word-break: break-word;
+}
+
+.paper-view .footnote-div p {
+    color: #6a6a6a;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.paper-view .paper-column p[id],
+.paper-view .footnote-div[id],
+.paper-view .text-container[id] {
+    scroll-margin-top: 120px;
+}
+
+/* ===================================
+   FURTHER READING PLACEHOLDER VIEW
+=================================== */
+.placeholder-section {
+    min-height: 100vh;
+    padding: 140px 6% 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.placeholder-card {
+    background: white;
+    border: 4px solid var(--black);
+    border-radius: 16px;
+    box-shadow: 9px 9px 0 var(--yellow);
+    max-width: 820px;
+    width: 100%;
+    padding: 40px;
+}
+
+.placeholder-card h1 {
+    font-size: 46px;
+    font-weight: 1000;
+    margin-bottom: 16px;
+}
+
+.placeholder-card p {
+    font-size: 20px;
+    line-height: 1.6;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 24px;
+}
+
+.back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    background: var(--yellow);
+    border: 3px solid var(--black);
+    border-radius: 8px;
+    box-shadow: 4px 4px 0 var(--black);
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 1000;
+    cursor: pointer;
+}
+
+/* ===================================
+   RESPONSIVE / MOBILE ADAPTATION
+=================================== */
+@media (max-width: 1200px) {
+    .nav-links {
+        gap: 14px;
+    }
+    .nav-links a {
+        font-size: 15px;
+    }
+    .nav-links a:hover {
+        font-size: 17px;
+    }
+}
+
+@media (max-width: 1000px) {
+    #page-overview .materials-layout {
+        width: 92%;
+    }
+    #page-overview .stasis > div,
+    #page-overview .revision > div {
+        width: 88%;
+        font-size: 22px;
+    }
+    .paper-view .hero-section {
+        padding-left: 5%;
+    }
+    .paper-view .hero-section h1 {
+        font-size: 72px;
+    }
+}
+
+@media (max-width: 900px) {
+    .paper-view .content-layout {
+        gap: 20px;
+        padding-left: 3%;
+        padding-right: 3%;
+    }
+    .paper-view .toc-column {
+        width: 28%;
+        margin-right: 0;
+    }
+    .paper-view .paper-column {
+        width: 68%;
+    }
+    .paper-view .toc-links a {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 650px) {
+    .navbar {
+        top: 10px;
+        left: 4%;
+        width: 92%;
+        height: auto;
+        min-height: 52px;
+        padding: 8px 12px;
+        flex-wrap: wrap;
+        gap: 8px;
+        box-shadow: 4px 4px 0 var(--yellow);
+    }
+
+    .logo, .logo:hover {
+        font-size: 18px;
+    }
+
+    .nav-links {
+        gap: 8px 12px;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+    }
+
+    .nav-links a, .nav-links a:hover {
+        font-size: 11px;
+    }
+
+    .paper-view .hero-section {
+        height: 360px;
+        padding-left: 5%;
+    }
+    .paper-view .hero-section h1 {
+        font-size: 44px;
+        letter-spacing: -2px;
+        -webkit-text-stroke: 3px black;
+        text-shadow: 5px 5px 0 black;
+    }
+    .paper-view .content-layout {
+        flex-direction: column;
+        align-items: center;
+        padding: 25px 15px 80px;
+    }
+    .paper-view .toc-column {
+        width: 92%;
+    }
+    .paper-view .toc-box {
+        transform: none !important;
+    }
+    .paper-view .paper-column {
+        width: 92%;
+    }
+    .paper-view .text-container {
+        padding: 22px;
+        gap: 24px;
+    }
+    .paper-view .text-container p {
+        font-size: 15px;
+        line-height: 1.6;
+    }
+
+    #page-overview .hero {
+        height: auto;
+        min-height: 520px;
+        padding: 120px 5% 40px;
+    }
+
+    #page-overview .hero h1 {
+        margin-top: 15px;
+        font-size: 38px;
+        line-height: 1.25;
+    }
+
+    #page-overview .hero-yellow {
+        -webkit-text-stroke: 3px var(--black);
+        text-shadow: 4px 4px 0 var(--black);
+    }
+
+    #page-overview .hero-highlight {
+        border-width: 3px;
+        padding: 2px 8px;
+        box-shadow: 4px 4px 0 var(--yellow);
+    }
+
+    #page-overview .legal-note {
+        margin-top: 18px;
+        font-size: 24px;
+        -webkit-text-stroke: 4px var(--black);
+        text-shadow: 4px 4px 0 var(--black);
+    }
+
+    #page-overview .imp-intro {
+        font-size: 28px;
+        -webkit-text-stroke: 3px var(--black);
+        text-shadow: 4px 4px 0 var(--black);
+        text-align: left !important;
+    }
+
+    #page-overview .stasis > div,
+    #page-overview .revision > div {
+        width: 100%;
+        font-size: 17px;
+        padding: 18px;
+        text-align: left;
+    }
+
+    #page-overview .forum-intro,
+    #page-overview .revision h2 {
+        font-size: 30px;
+        -webkit-text-stroke: 3px var(--black);
+        text-shadow: 4px 4px 0 var(--black);
+        margin-bottom: 28px;
+    }
+
+    #page-overview .stakeholder-grid {
+        flex-direction: column;
+        align-items: center;
+        gap: 24px;
+    }
+
+    #page-overview .stakeholder-card {
+        width: 100%;
+        max-width: 380px;
+        min-height: 220px;
+        padding: 14px;
+        box-shadow: 5px 5px 0 var(--yellow);
+    }
+
+    #page-overview .stakeholder-card h2 { font-size: 28px; }
+    #page-overview .stakeholder-card p { font-size: 17px; line-height: 1.2; margin-bottom: 14px; }
+    #page-overview .card-button { font-size: 18px; padding: 6px 10px; }
+
+    #page-overview .materials { padding: 24px 5% 45px; }
+    #page-overview .materials-layout { flex-direction: column; width: 100%; gap: 24px; }
+    #page-overview .posts-column, #page-overview .topics-column { width: 100%; margin-top: 0; }
+    #page-overview .poscolhed { font-size: 36px; -webkit-text-stroke: 2.5px var(--black); text-shadow: 3px 3px 0 var(--black); }
+    #page-overview .post { min-height: auto; padding: 12px; margin-bottom: 18px; box-shadow: 5px 5px 0 var(--black); }
+    #page-overview .post:hover { transform: none; box-shadow: 5px 5px 0 var(--yellow); }
+    #page-overview .post-meta { font-size: 13px; flex-wrap: wrap; gap: 6px; }
+    #page-overview .post h2 { font-size: 30px; margin: 6px 0; }
+    #page-overview .post-description { font-size: 16px; line-height: 1.25; margin-bottom: 10px; }
+    #page-overview .post-footer { flex-wrap: wrap; gap: 10px; }
+    #page-overview .comment-form { width: 100%; }
+    #page-overview .comment-form input { font-size: 15px; padding: 8px 12px; }
+    #page-overview .dummy-card { min-height: 200px; padding: 14px; box-shadow: 5px 5px 0 var(--black); }
+    #page-overview .dummy-card h2 { font-size: 26px; }
+    #page-overview .dummy-card p { font-size: 16px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ЕДИНЫЙ ВИДЕО-ФОН ДЛЯ ВСЕГО САЙТА (ГРУЗИТСЯ 1 РАЗ) -->
+<div class="global-background">
+    <video autoplay muted loop playsinline preload="metadata" src="bgvid.mp4" id="myVideo"></video>
+</div>
+
+<!-- ЕДИНЫЙ NAVBAR: ГЛАВНАЯ ЧЕРЕЗ ЛОГОТИП, ОСТАЛЬНЫЕ 5 СТРАНИЦ В МЕНЮ -->
+<nav class="navbar">
+    <div class="logo" data-route="/">
+        PLATFORM<span>RIGHTS</span>
+    </div>
+
+    <div class="nav-links">
+        <a href="#/inquiry" data-route="/inquiry">INQUIRY</a>
+        <a href="#/argument" data-route="/argument">ARGUMENT</a>
+        <a href="#/platform-workers" data-route="/platform-workers">PLATFORM WORKERS</a>
+        <a href="#/platforms" data-route="/platforms">PLATFORMS</a>
+        <a href="#/legislators" data-route="/legislators">LEGISLATORS</a>
+    </div>
+</nav>
+
+<!-- КОНТЕЙНЕР СТРАНИЦ SPA -->
+<main id="app">
+
+    <!-- ==========================================
+         СТРАНИЦА 1: OVERVIEW / HOME (index_4.html)
+    =========================================== -->
+    <div id="page-overview" class="spa-page active">
+        <section class="hero">
+            <div>
+                <h1 class="scroll-fade-item">
+                    <span class="hero-yellow hero-step-1">How should the relationship</span><br>
+                    <span class="hero-highlight hero-step-2">between platforms and their workers</span><br>
+                    <span class="hero-yellow hero-step-3">be regulated in Kazakhstan?</span>
+                </h1>
+
+                <div class="legal-note">
+                    Not legal advice!
+                </div>
+            </div>
+        </section>
+
+        <section class="importance">
+            <p class="imp-intro scroll-fade-item" style="text-align: left;">
+                Platform employment is regulated by civil law, yet courts recognize presence of labor relations there.
+            </p>
+
+            <p class="imp-intro scroll-fade-item" style="text-align: right;">
+                This affects almost a million citizens who work for platforms, therefore calls for an action.
+            </p>
+        </section>
+
+        <section class="materials">
+            <div class="materials-layout">
+                <!-- LEFT COLUMN: POSTS -->
+                <div class="posts-column">
+                    <h2 class="poscolhed scroll-fade-item">Project materials</h2>
+
+                    <!-- POST 1: INQUIRY ESSAY -->
+                    <div class="post scroll-fade-item" data-route="/inquiry">
+                        <div class="post-meta">
+                            <span>Posted by: someone@kimep.kz</span>
+                            <span class="post-time">5 min read</span>
+                        </div>
+
+                        <h2>Inquiry essay</h2>
+
+                        <p class="post-description">
+                            A study of clashing perspectives of legal scholars about platform employment in Kazakhstan. Read more...
+                        </p>
+
+                        <div class="post-footer" onclick="event.stopPropagation()">
+                            <div class="post-actions">
+                                <img src="heart.png" class="reaction like">
+
+                                <img src="dislike.png" class="reaction dislike">
+
+                                <img src="share.png" class="reaction">
+                            </div>
+
+                            <form class="comment-form" onsubmit="submitComment(event)">
+                                <input type="text" placeholder="Comment..." aria-label="Leave a comment">
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- POST 2: ARGUMENT PAPER -->
+                    <div class="post scroll-fade-item" data-route="/argument">
+                        <div class="post-meta">
+                            <span>Posted by: someone@kimep.kz</span>
+                            <span class="post-time">6 min read</span>
+                        </div>
+
+                        <h2>Argument paper</h2>
+
+                        <p class="post-description">
+                            A policy proposal piece on the need for a new law that would govern platform employment, recognizing labor relationships between platform workers and platforms.
+                        </p>
+
+                        <div class="post-footer" onclick="event.stopPropagation()">
+                            <div class="post-actions">
+                                <img src="heart.png" class="reaction like">
+
+                                <img src="dislike.png" class="reaction dislike">
+
+                                <img src="share.png" class="reaction">
+                            </div>
+
+                            <form class="comment-form" onsubmit="submitComment(event)">
+                                <input type="text" placeholder="Comment..." aria-label="Leave a comment">
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- POST 3: FURTHER READING -->
+                    <div class="post scroll-fade-item" data-route="/reading">
+                        <div class="post-meta">
+                            <span>Posted by: someone@kimep.kz</span>
+                            <span class="post-time">0 min read</span>
+                        </div>
+
+                        <h2>Further reading</h2>
+
+                        <p class="post-description">
+                            A list of useful scholarly sources and recommended additional readings on the issue.
+                        </p>
+
+                        <div class="post-footer" onclick="event.stopPropagation()">
+                            <div class="post-actions">
+                                <img src="heart.png" class="reaction like">
+
+                                <img src="dislike.png" class="reaction dislike">
+
+                                <img src="share.png" class="reaction">
+                            </div>
+
+                            <form class="comment-form" onsubmit="submitComment(event)">
+                                <input type="text" placeholder="Comment..." aria-label="Leave a comment">
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT COLUMN -->
+                <div class="topics-column">
+                    <div class="dummy-card scroll-fade-item">
+                        <h2>Something</h2>
+                        <p>
+                            Lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="stasis">
+            <p class="imp-intro scroll-fade-item" style="text-align: center;">
+                These works are united with the Action stasis.
+            </p>
+
+            <div>
+                The action stasis allows for a debate on what to do to tackle a problem, rather arguing whether something is a fact, about its definition, or whether it is good or bad. Choosing Action stasis was also motivated by the need to solve the discrepancy in the legal recognition of platform workers.
+            </div>
+        </section>
+
+        <section class="forum">
+            <h2 class="forum-intro scroll-fade-item">
+                Meet the stakeholders!<br>
+                Why them though?
+            </h2>
+
+            <div class="stakeholder-grid scroll-fade-item">
+                <!-- PLATFORM WORKERS -->
+                <div class="stakeholder-card">
+                    <h2>Platform workers</h2>
+                    <p>
+                        They are directly a party in platform employment, who have interest in amendments.
+                    </p>
+                    <button class="card-button" data-route="/platform-workers">
+                        Read their<br>opinion
+                        <span>➜</span>
+                    </button>
+                </div>
+
+                <!-- PLATFORMS -->
+                <div class="stakeholder-card">
+                    <h2>Platforms</h2>
+                    <p>
+                        They are also a party to platform employment, and are affected by amendments as well.
+                    </p>
+                    <button class="card-button" data-route="/platforms">
+                        Read their<br>opinion
+                        <span>➜</span>
+                    </button>
+                </div>
+
+                <!-- LEGISLATORS -->
+                <div class="stakeholder-card">
+                    <h2>Legislators</h2>
+                    <p>
+                        They want to find balance between the rights of workers and flourishment of platform business.
+                    </p>
+                    <button class="card-button" data-route="/legislators">
+                        Read their<br>opinion
+                        <span>➜</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="revision">
+            <h2>Revision and feedback</h2>
+            <div>
+                The very first version of my work focused too much on proving that platform employment should not be governed by civil law.
+                The early works were from the legislative perspective of how platform should be regulated.
+                So, adhering to the feedback, the focus shifted to why platform employment should be regulated by labor law, accounting for aspirations of stakeholders, as well as focusing on describing the proposed law.
+                Nonetheless, the main difficulties that were encountered during this study were: access to the court's decision and internal terms of platforms, modest amount of scholarly literature. Alongside that, the scope of my research question changed almost every draft, which really distracted from the main research.
+            </div>
+        </section>
+    </div>
+
+    <!-- ==========================================
+         СТРАНИЦА 2: INQUIRY ESSAY (inquiry.html)
+    =========================================== -->
+    <div id="page-inquiry" class="spa-page paper-view">
+        <section class="hero-section">
+            <h1>Inquiry Essay</h1>
+        </section>
+
+        <section class="content-layout">
+            <aside class="toc-column">
+                <div class="text-container toc-box">
+                    <h2>Contents</h2>
+                    <hr style="width:70%;height:3px;border-width:0;color:black;background-color:black">
+                    <div class="toc-links">
+                        <a href="#inq-intro" data-anchor="inq-intro">01. Introduction</a>
+                        <a href="#inq-agree" data-anchor="inq-agree">02. Agreement</a>
+                        <a href="#inq-first" data-anchor="inq-first">03. First disagreement</a>
+                        <a href="#inq-second" data-anchor="inq-second">04. Second disagreement</a>
+                        <a href="#inq-conclusion" data-anchor="inq-conclusion">05. Conclusion</a>
+                        <hr style="width:70%;height:3px;border-width:0;color:black;background-color:black">
+                        <a href="#inq-footnotes" data-anchor="inq-footnotes">Footnotes</a>
+                    </div>
+                </div>
+            </aside>
+
+            <div class="paper-column">
+                <div class="text-container">
+                    <p class="titlespan">
+                        Posted by: someone@someone.com
+                    </p>
+
+                    <p id="inq-intro">Introduction of <span class="spanchik">platform employment</span> in 2023 has reshaped the labor market of Kazakhstan. Couriers, taxi drivers, and other gig workers can now work for digital platforms like Glovo, Yandex, Wolt qualifying as <span class="spanchik">independent performers</span>. Nonetheless, incorporation of platform employment into the Social Code of Kazakhstan has left platform workers without protections entailed by the Labor Code. Such a <span class="spanchik">lawmaking decision</span> sparked discussions among legal scholars, including suggested status of these workers or what area of law that should govern this matter. While these scholars concluded that the law is inadequate, major points of disagreement were identified, which mostly stem out of <span class="spanchik">action</span> stasis and only residually definition stasis.</p>
+
+                    <p id="inq-agree">Most scholars came to an agreement that the current legislation governing platform employment is neither <span class="spanchik">adequate nor exhaustive</span>. Kuttybayeva and others, Idrysheva and Muratova, Baimakhanova, Zhumabayeva and Nurmagambetov join the debate by arguing the same side in this regard. Kuttybayeva and others mention that there is no distinct piece of legislation to regulate activities on the platforms, besides a few articles in Social and Labor Codes.¹ Idrysheva and Muratova expand this remark, stating that there is need for development for such a legal framework, as it leaves platform workers vulnerable without social protections.² Similarly, Baimakhanova insists on developing and adopting a new law that would establish distinct legal status and outline rights of platform workers, as the current law is insufficient.³ Such agreement reveals a <span class="spanchik">crucial gap</span> in the existing legislation, which according to them, should be complemented. Zhumabayeva and Nurmagambetov, on the other hand, discover that instead of passing a new law for platform workers, existing labour legislation should apply, in cases of “hidden labour relations”, referencing the recommendations of the International Labour Organization.⁴ Despite a different approach to the question, the piece of Zhumabayeva and Nurmagambetov nonetheless adds onto the consensus of scholars: that the existing legal framework for platform workers should be complemented by a new exhaustive law or that labour legislation should apply in platform employment. All authors share <span class="spanchik">the same ideas</span> of inadequacy of the current legislation. This issue is agreed upon, therefore acting as the starting point of legal research of platform employment in Kazakhstan.</p>
+
+                    <p id="inq-first">Nonetheless, despite agreeing on the need for a new law as the starting point of the discussion, legal scholars are divided on what status should the new law provide for platform workers. Baimakhanova proposes to recognize platform workers under <span class="spanchik">a new legal category</span>, created specifically for this type of employment.⁵ She motivates her position with the fact that the term employee is not feasible for all platform workers, considering a specific degree of independence in such employment, and that the work on platforms is never formalized through an employment contract. Tailakov and Bekezhanov do not agree. These authors call independent classification of workers <span class="spanchik">a legal fiction</span>, that allows platforms not to regard the workers as employees, despite the factual performance of work and following surplus value of the platform itself.⁶ Therefore, the authors stand against regulation of platform employment outside labor law. This directly opposes the view of Baimakhanova and adds more tension to the debate.</p>
+
+                    <p>On the other hand, Baimakhanova argues that implementing platform employment into the Labor Code of Kazakhstan is not feasible, as the Labor Code regulates standard employment practices.⁷ Moreover, Baimakhanova also mentions that an amendment to the Labor Code article 146-1 did not take effect in practice, as platforms usually employ workers by public offers or civil contracts.⁸ Thus, Baimakhanova proposes passing a new law on platform employment, outlining rights and respective duties of workers and proceeding to classify such employment as civil law relationship. Nonetheless, Tailakov and Bekezhanov maintain a position that the civilistic model of regulation of platform employment does not reflect the real <span class="spanchik">asymmetry of power</span> in this kind of employment.⁹ Exhaustive control and dependence on the platform, according to these authors, serve the reason for resembling labor relations instead. Moreover, regulation under civil law leads to mass fictitious self-employment, Tailakov and Bekezhanov state.</p>
+
+                    <p>Ultimately, legal scholars present different views in this regard, some think that a new status should be introduced, as platform employment does not fit into the current available frameworks, while the others argue that platform workers should be recognized as full-fledged employees, due to evident signs of employment.</p>
+
+                    <p id="inq-second">Besides implementing a new law, the scholars are united on extending current social security of platform workers. Nonetheless, Idrysheva, Muratova and Alenov, Markushin, Baimakhanova, and Nurgaliyeva <span class="spanchik">disagree</span> with each other on what scope of social protections should be provided and how to extend it to platform workers. According to Idrysheva, Muratova, and Alenov, full social security should be provided to platform workers, just like for employees.¹⁰ To do so, these scholars suggest recognizing platform workers as employees under the Labor Code. Their reasoning for providing full employee-like social protection, like paid leaves, insurances, and social contributions, is that many platform workers are genuinely dependent on platforms as their main source of income, resembling <span class="spanchik">factual employment</span>. Idrysheva, Muratova, and Alenov also draw upon the example of European countries like France, UK or Belgium, where a reform has extended employment social security to platform workers, thereby suggesting a similar reform in Kazakhstan.¹¹</p>
+
+                    <p>Nonetheless, Markushin, Baimakhanova, and Nurgaliyeva oppose this manner of implementation of social protection for platform workers. According to them, automatic extension of all social protections to platform workers will prompt increased <span class="spanchik">expenses</span> for platforms, which will ultimately harm their business model and will threaten their existence.¹² They argue that instead of extending employment-like social security, voluntary opportunities for insurance, sick leaves should be added. Markushin, Baimakhanova, and Nurgaliyeva also believe in soft regulation of this issue, whereby there is no need in complete reclassification of platform workers into full-fledged employees to provide for social protections, that under their proposal they can opt themselves.¹³</p>
+
+                    <p>Idrysheva, Muratova, and Alenov believe that employment-like control should be accompanied by respective <span class="spanchik">employment-like</span> rights, while the position of Markushin, Baimakhanova, and Nurgaliyeva comes from believing into the self-employed nature of platform workers, which is also seen in the separate article of Nurgaliyeva and Baimakhanova. This way, scholars disagree on whether to provide mandatory social protection to platform workers by recognizing them as employees, or by limiting the scope of social security and providing voluntary opting of social protection.</p>
+
+                    <p id="inq-conclusion">These scholars, even though they agree on the inadequacy of the current legislation and the need for a new law on platform employment, <span class="spanchik">do not share views</span> on the content of the new law. Some think that the new law should recognize platform workers <span class="spanchik">as employees</span> under labor law, while others oppose, with a proposal of a new category tailored specifically for platform employment. Another disagreement is whether social protection should be provided mandatorily in its full scope or voluntarily at the discretion of platform workers. Ultimately, the scholars engaged in fruitful discussions in their way of developing legal thought about platform employment.</p>
+
+                    <hr style="height:3px;border-width:0;color:black;background-color:black">
+
+                    <div class="footnote-div" id="inq-footnotes">
+                        <p>¹ Nurgul Kuttybayeva et al., ‘Platform employment as the main trend in the development of the labor market in modern conditions in Kazakhstan’ (2024) 29(2) <i>BUKETOV BUSINESS REVIEW</i> 19, 25.</p>
+                        <p>² Sara Idrysheva and Elmira Muratova, ‘LEGAL REGULATION OF PLATFORM EMPLOYMENT IN KAZAKHSTAN: CLASSIFICATION OF LABOUR RELATIONS AND LIABILITY OF DIGITAL PLATFORMS’ (2025) 1(1) <i>Veritas Legis Journal</i> 23, 24.</p>
+                        <p>³ Aruzhan Baimakhanova, ‘PLATFORM EMPLOYMENT – A PHENOMENON OF LABOR LAW’ [2024] <i>BULLETIN OF INSTITUTE OF LEGISLATION AND LEGAL INFORMATION OF THE RK</i> 272, 279.</p>
+                        <p>⁴ Aigerim Zhumabayeva and Amanzhol Nurmagambetov, ‘PLATFORM EMPLOYMENT AND THE OBLIGATION TO CONCLUDE AN EMPLOYMENT CONTRACT IN THE REPUBLIC OF KAZAKHSTAN: ISSUES OF THEORY AND PRACTICE’ (2023) 4(21) <i>Access to Justice in Eastern Europe</i> 186, 201.</p>
+                        <p>⁵ Baimakhanova (n 3) 279.</p>
+                        <p>⁶ Damir Tailakov and Dauren Bekezhanov, ‘Transformation of the legal status of employee and employer within the framework of digital platforms: theoretical and applied research’ (2026) 102(2) <i>Bulletin of the Innovative University Of Eurasia</i> 174, 175.</p>
+                        <p>⁷ Baimakhanova (n 3) 276.</p>
+                        <p>⁸ Baimakhanova (n 3) 275.</p>
+                        <p>⁹ Tailakov and Bekezhanov (n 6) 178.</p>
+                        <p>¹⁰ Sara Idrysheva, Elmira Muratova and Marat Alenov, 'Legal Regulation of Taxi Aggregators and Drivers: A Comparative Legal Analysis of Kazakhstan and International Practice' (2025) 80(4) <i>Bulletin of the Institute of Legislation and Legal Information of the Republic of Kazakhstan</i> 143, 145.</p>
+                        <p>¹¹ Idrysheva, Muratova and Alenov (n 10).</p>
+                        <p>¹² Makrushin A, Baimakhanova A and Nurgaliyeva Y, ‘Legal Vacuum in Kazakhstan’s Platform Employment’ (2025) 12(2) <i>Kutafin Law Review</i> 384, 393.</p>
+                        <p>¹³ Makrushin, Baimakhanova and Nurgaliyeva (n 12).</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==========================================
+         СТРАНИЦА 3: ARGUMENT PAPER (argument.html)
+    =========================================== -->
+    <div id="page-argument" class="spa-page paper-view">
+        <section class="hero-section">
+            <h1>Argument Paper</h1>
+        </section>
+
+        <section class="content-layout">
+            <aside class="toc-column">
+                <div class="text-container toc-box">
+                    <h2>Contents</h2>
+                    <hr style="width:70%;height:3px;border-width:0;color:black;background-color:black">
+                    <div class="toc-links">
+                        <a href="#arg-introduction" data-anchor="arg-introduction">01. Introduction</a>
+                        <a href="#arg-employment" data-anchor="arg-employment">02. Employment Relationship</a>
+                        <a href="#arg-new-law" data-anchor="arg-new-law">03. Proposed Law</a>
+                        <a href="#arg-flexibility" data-anchor="arg-flexibility">04. Preserving flexibility</a>
+                        <a href="#arg-separate-law" data-anchor="arg-separate-law">05. Counter-argument</a>
+                        <a href="#arg-implementation" data-anchor="arg-implementation">07. Feasibility</a>
+                        <a href="#arg-conclusion" data-anchor="arg-conclusion">08. Conclusion</a>
+                        <hr style="width:70%;height:3px;border-width:0;color:black;background-color:black">
+                        <a href="#arg-footnotes" data-anchor="arg-footnotes">Footnotes</a>
+                        <a href="#arg-bibliography" data-anchor="arg-bibliography">Bibliography</a>
+                    </div>
+                </div>
+            </aside>
+
+            <div class="paper-column">
+                <div class="text-container">
+                    <p class="titlespan">
+                        Posted by: someone@someone.com
+                    </p>
+
+                    <p id="arg-introduction">
+                        With the introduction of
+                        <span class="spanchik">platform employment</span>
+                        in Kazakhstan, almost a million people have gained access
+                        to labor through digital platforms.¹ Formally, this kind
+                        of employment is governed by civil law, where platform
+                        workers accept public offers by platforms, which serves
+                        as the main agreement between the two.² However, platforms
+                        like Glovo, Yandex.Go, Wolt control their workers like
+                        employers do, creating
+                        <span class="spanchik">de-facto employment</span>
+                        relationships where labor law should apply. Despite that,
+                        civil-law regulation still allows for contractual
+                        provisions that empower platforms to unilaterally change
+                        salary or dismiss a platform worker.³ These practices
+                        directly violate labor protections platform workers
+                        should enjoy, in the light of de-facto employment.
+                        Therefore, the legislature should introduce
+                        <span class="spanchik">a new law</span>
+                        recognizing platform workers as employees under
+                        specialized employment contracts, thereby granting them
+                        necessary labor protections, as the relationship between
+                        platforms and their workers is employment in substance.
+                    </p>
+
+                    <p id="arg-employment">
+                        Before proceeding with the description of the proposed
+                        law, the fact of
+                        <span class="spanchik">employment relationship</span>
+                        between platforms and their workers needs to be properly
+                        established. Platforms exercise employment-like control
+                        over platform workers by assigning or directing orders,
+                        monitoring performance or location, and enforcing
+                        internal rules and punishments.⁴ As the Supreme Court
+                        of the Republic of Kazakhstan recognized in
+                        <span class="spanchik">Ospan v Glovo (2021)</span>,
+                        such conditions constitute a hidden employment
+                        relationship, where the public offer served as a sham
+                        agreement, under which platforms hid actual employment.⁵
+                        Kazakhstani legal scholars likewise emphasize the degree
+                        of employer-like control present in the relationship
+                        between platforms and their workers.⁶ Despite such
+                        controlling conditions being present across platform
+                        employment as such, platform workers have to individually
+                        pursue legal action for recognition of employment
+                        relationships to enforce labor protections.
+                    </p>
+
+                    <p id="arg-new-law">
+                        For this reason,
+                        <span class="spanchik">a new law is proposed</span>
+                        that will govern platform employment under labor law.
+                        Specifically, the proposed law must mandate concluding
+                        a specialized employment contract with every platform
+                        worker, regardless of whether they work full-time, on a
+                        short-term basis, or as a source of supplementary income.
+                        Even in short-term or occasional work, platforms exercise
+                        the same control and expose workers to arbitrary pay cuts
+                        or sudden account suspensions, meaning labor protections
+                        remain essential even for workers who do not work
+                        full-time. Furthermore, as many platform workers can
+                        simultaneously work across two or three platforms for
+                        better choice in orders, the law should explicitly allow
+                        workers to hold multiple employments across platforms,
+                        without standard part-time hour caps, as well as declaring
+                        any contractual clause that prohibits work on competing
+                        platforms void. The
+                        <span class="spanchik">main objectives</span>
+                        of the proposed law would be (1) to correct legal
+                        misclassification of platform workers as civil contractors
+                        and (2) providing them with necessary protection.
+                    </p>
+
+                    <p id="arg-contracts">
+                        To achieve the first objective, specialized
+                        <span class="spanchik">employment contracts</span>
+                        should be imposed onto platforms and their workers,
+                        under the proposed law. In the meantime, it should be
+                        prohibited for platform workers to work under public
+                        offers and other civil-law agreements, as without this
+                        remark, there is a risk that platforms may find a loophole
+                        to avoid concluding employment contracts.
+                    </p>
+
+                    <p id="arg-protections">
+                        To achieve the second objective, certain platform-specific
+                        practices should be recognized
+                        <span class="spanchik">as equivalent</span>
+                        to the practices of traditional employment. Two major
+                        practices that platform workers face are: unilateral
+                        changes in salary or working conditions⁷ and unjustified
+                        account suspensions, reasons for which range from
+                        refusing to take an order up to participating in strikes
+                        against said platforms.⁸ Although the Labor Code already
+                        prohibits unilateral amendments to employment agreements,
+                        as well as unreasonable dismissals, platforms may argue
+                        that they differ from in-app arrangements.⁹ To eliminate
+                        this legal gap, unilaterally changing working conditions,
+                        which
+                        <span class="spanchik">platform workers face</span>,
+                        should be recognized as an attempt to unilaterally alter
+                        existing employment contracts. Under labor law, this will
+                        require platforms to obtain consent for any changes in
+                        working conditions or salary.¹⁰ Since the Labor Code
+                        already permits altering employment contracts with
+                        digital signature, this approach requires no new legal
+                        mechanisms and preserves digital interaction between
+                        platforms and their workers, while ensuring legality of
+                        alteration of contracts.¹¹ Furthermore, account
+                        suspensions should be recognized as firing a worker,
+                        as in practice, account suspension deprives a platform
+                        worker of access to work on a certain platform. Thus,
+                        account suspension will fall under the grounds for
+                        dismissal in the labor law,¹² effectively preventing
+                        dismissals of workers for expressing dissatisfaction
+                        with platforms, which happens in real life.¹³
+                    </p>
+
+                    <p id="arg-flexibility">
+                        At the same time, recognizing platform workers
+                        <span class="spanchik">as employees</span>
+                        raises a valid concern for the need to propose a special
+                        legal regime, rather than applying all standard labor
+                        provisions. Imposing all standard employment rules onto
+                        platforms would enforce such rules as strict working
+                        hours schedules, mandatory minimum shifts, and minimal
+                        monthly wage.¹⁴ This would directly destroy the platform
+                        business both for platforms and their workers, as
+                        platforms work on-demand, meaning there can be no stable
+                        workload, hence no stable schedule or pay alongside that.
+                        Therefore, the proposed hybrid status, that applies labor
+                        protections where needed, should also provide for
+                        exceptions in the rules of payment, scheduling and
+                        workload, to retain the current flexible model of this
+                        work. Such
+                        <span class="spanchik">special recognition</span>
+                        is necessary not to undermine the on-demand employment
+                        model with too much labor recognition.
+                    </p>
+
+                    <p id="arg-separate-law">
+                        One might also argue that instead of enacting a separate
+                        law, the legislature should simply
+                        <span class="spanchik">amend the Labor Code</span>,
+                        specifically its article 146-1, or just insert a whole
+                        new chapter for platform employment. Regarding the
+                        article 146-1, it regulates platform employment under
+                        the rules of the labor code, if an employment contract
+                        was concluded.¹⁵ This article does not achieve its
+                        designed goal, as according to Baimakhanova, it leaves
+                        platforms with a choice to conclude or not to conclude
+                        employment contracts.¹⁶ In the light of existing choice,
+                        they resort to public offers.¹⁷ For this reason, due to
+                        its poor drafting, this article does not work in practice,
+                        and to apply it to platform employment, complete
+                        redrafting is necessary. However, the Labor Code focuses
+                        on standard types of employment, while employment with
+                        exceptions, such as diplomatic service or employment
+                        for professional sportsmen, is regulated by dedicated
+                        laws.¹⁸ In this sense, instead of amending the inoperative
+                        article 146-1 or dedicating a whole chapter for platform
+                        employment,
+                        <span class="spanchik">a dedicated law</span>
+                        should be passed. It will stipulate all necessary
+                        exceptions, while general labor rules will apply
+                        residually, therefore not overcrowding the Labor Code,
+                        like any other exceptional type of employment.
+                    </p>
+
+                    <p id="arg-implementation">
+                        It is also needed to concern the
+                        <span class="spanchik">feasibility</span>
+                        of the new law, before implementing it. Implementation
+                        of the proposed law may incapacitate all platforms at
+                        once, as they will have to enter into employment
+                        agreements with all workers at the same time. To avoid
+                        that, a period of one year after implantation of the
+                        law shall be given to let everyone gradually switch
+                        from civil contracts to employment agreements. Civil
+                        contracts will remain valid only for
+                        <span class="spanchik">one year</span>,
+                        but new platform workers will be able to enter only
+                        into employment agreements. Yet, imposing labor-law
+                        regulation onto platform employment will impose strict
+                        schedule rules, as well as increased tax load, under
+                        the Labor Code.¹⁹ As many platform workers note,
+                        lowered tax regime, free scheduling, and salary once
+                        in two weeks, instead of once in a month, are among
+                        the main reasons they choose
+                        <span class="spanchik">platform employment</span>.²⁰
+                        So, to make this reform feasible, these peculiarities
+                        should be retained under the proposed law. By
+                        implementing a transition period and preserving the
+                        main benefits of platform employment, the proposed
+                        law should not face any hindrance in its implementation.
+                    </p>
+
+                    <p id="arg-conclusion">
+                        Summing up, platforms exercise
+                        <span class="spanchik">employment-like control</span>
+                        over their workers, while remaining governed by civil
+                        law. To resolve mismatch between de-facto employment
+                        and de-jure civil regulation, a new law should be passed
+                        to gradually transition platform workers to employment
+                        contracts, preserve the main peculiarities of platform
+                        employment, as well as prohibit practices that violate
+                        labor protections. Such reform
+                        <span class="spanchik">is required</span>
+                        to fix a legislative mistake of not regulating platform
+                        employment under labor law, as well as provide labor
+                        protections needed by platform workers.
+                    </p>
+
+                    <hr style="height:3px;border-width:0;color:black;background-color:black">
+
+                    <div class="footnote-div" id="arg-footnotes">
+                        <p>¹ ‘Work on Platforms Without Guarantees: How to Protect Nearly a Million Kazakhstanis’ <i>Zakon.kz</i> (18 November 2026) &lt;https://www.zakon.kz/pravo/6534117-rabota-na-platformakh-bez-garantiy-kak-zashchitit-pochti-million-kazakhstantsev.html&gt; accessed 26 November 2026.</p>
+                        <p>² Social Code of the Republic of Kazakhstan, Law No 224-VII of 20 Apr 2023, art 102.</p>
+                        <p>³ ‘Terms and conditions’ (Glovo, n.d.) &lt;https://riderhub.glovoapp.com/kz/terms-conditions&gt; accessed 16 Nov 2026, arts 2.3, 9.3, 5.6, 5.3.2, 4.1, 5.1.7.</p>
+                        <p>⁴ ‘Terms and conditions’ (Yandex.Go, n.d.) &lt;https://yandex.kz/legal/taxi_offer/ru/&gt; accessed 16 Nov 2026, arts 1.5, 2.2.3, 2.2.5, 3.2.2, 3.2.4, 3.4.1.</p>
+                        <p>⁵ <i>Ospan v LLP Glovo Kazakhstan</i> (Civil Chamber of the Supreme Court of the Republic of Kazakhstan, 2021).</p>
+                        <p>⁶ Damir Tailakov and Dauren Bekezhanov, ‘Transformation of the legal status of employee and employer within the framework of digital platforms: theoretical and applied research’ (2026) 102(2) Bulletin of the Innovative University Of Eurasia 174.</p>
+                        <p>⁷ ‘Wolt Couriers in Almaty Went on Strike and Secured Retention of Pay’ <i>Masa Media</i> (18 May 2021) &lt;https://masa.media/ru/site/kurery-wolt-v-almaty-ustroili-zabastovku-i-dobilis-sokhraneniya-oplaty-truda&gt; accessed 26 November 2026.</p>
+                        <p>⁸ Shokan Alkhabayev, ‘Strike of Wolt Couriers: The Story Continues’ <i>Tengrinews.kz</i> (18 May 2021) &lt;https://tengrinews.kz/kazakhstan_news/zabastovka-kurerov-wolt-istoriya-poluchila-prodoljenie-437686/&gt; accessed 26 November 2026.</p>
+                        <p>⁹ Labor Code of Republic of Kazakhstan, Law No 414-V of 23 Nov 2015, arts 33, 49.</p>
+                        <p>¹⁰ Labor Code (n 10) art 33.</p>
+                        <p>¹¹ Labor Code (n 10) art 33.</p>
+                        <p>¹² Labor Code (n 10) art 49.</p>
+                        <p>¹³ Masa Media (n 8).</p>
+                        <p>¹⁴ Labor Code (n 10) arts 68, 70, 103.</p>
+                        <p>¹⁵ Labor Code (n 10) art 146-1.</p>
+                        <p>¹⁶ Aruzhan Baimakhanova, ‘PLATFORM EMPLOYMENT – A PHENOMENON OF LABOR LAW’ [2024] BULLETIN OF INSTITUTE OF LEGISLATION AND LEGAL INFORMATION OF THE RK 272, 276.</p>
+                        <p>¹⁷ Baimakhanova (n 16).</p>
+                        <p>¹⁸ Law “on Diplomatic Service”, Law No 299-II of 7 Mar 2002; Law “on Physical Culture and Sport”, Law No 228-V of 3 Jul 2014.</p>
+                        <p>¹⁹ Labor Code (n 10) art 33.</p>
+                        <p>²⁰ Dmitriy Mazorenko, ‘Kazakhstani Couriers Are Pushing Back Against the Gig Economy’ <i>Brave New Europe</i> (7 July 2021) &lt;https://braveneweurope.com/finance/dmitriy-mazorenko-kazakhstani-couriers-are-pushing-back-against-the-gig-economy/&gt; accessed 26 November 2026.</p>
+                    </div>
+                </div>
+
+                <!-- BIBLIOGRAPHY -->
+                <div class="text-container" id="arg-bibliography">
+                    <p class="titlespan" style="text-align: center;">Table of Cases:</p>
+                    <p><i>Ospan v LLP Glovo Kazakhstan</i> (Civil Chamber of the Supreme Court of the Republic of Kazakhstan, 2021)</p>
+
+                    <p class="titlespan" style="text-align: center;">Table of Legislation:</p>
+                    <p>Labor Code of Republic of Kazakhstan, Law No 414-V of 23 Nov 2015</p>
+                    <p>Law “on Diplomatic Service”, Law No 299-II of 7 Mar 2002</p>
+                    <p>Law “on Physical Culture and Sport”, Law No 228-V of 3 Jul 2014</p>
+                    <p>Social Code of the Republic of Kazakhstan, Law No 224-VII of 20 Apr 2023</p>
+
+                    <p class="titlespan" style="text-align: center;">Secondary sources:</p>
+                    <p>Alkhabayev S, ‘Strike of Wolt Couriers: The Story Continues’ <i>Tengrinews.kz</i> (18 May 2021) &lt;https://tengrinews.kz/kazakhstan_news/zabastovka-kurerov-wolt-istoriya-poluchila-prodoljenie-437686/&gt; accessed 26 November 2026</p>
+                    <p>Baimakhanova A, ‘PLATFORM EMPLOYMENT – A PHENOMENON OF LABOR LAW’ [2024] BULLETIN OF INSTITUTE OF LEGISLATION AND LEGAL INFORMATION OF THE RK 272.</p>
+                    <p>Mazorenko D, ‘Kazakhstani Couriers Are Pushing Back Against the Gig Economy’ <i>Brave New Europe</i> (7 July 2021) &lt;https://braveneweurope.com/finance/dmitriy-mazorenko-kazakhstani-couriers-are-pushing-back-against-the-gig-economy/&gt; accessed 26 November 2026</p>
+                    <p>Tailakov D and Bekezhanov D, ‘Transformation of the legal status of employee and employer within the framework of digital platforms: theoretical and applied research’ (2026) 102(2) Bulletin of the Innovative University Of Eurasia 174</p>
+                    <p>‘Terms and conditions’ (Glovo, n.d.) &lt;https://riderhub.glovoapp.com/kz/terms-conditions&gt; accessed 16 Nov 2026</p>
+                    <p>‘Terms and conditions’ (Yandex.Go, n.d.) &lt;https://yandex.kz/legal/taxi_offer/ru/&gt; accessed 16 Nov 2026</p>
+                    <p>‘Wolt Couriers in Almaty Went on Strike and Secured Retention of Pay’ <i>Masa Media</i> (18 May 2021) &lt;https://masa.media/ru/site/kurery-wolt-v-almaty-ustroili-zabastovku-i-dobilis-sokhraneniya-oplaty-truda&gt; accessed 26 November 2026</p>
+                    <p>‘Work on Platforms Without Guarantees: How to Protect Nearly a Million Kazakhstanis’ <i>Zakon.kz</i> (18 November 2026) &lt;https://www.zakon.kz/pravo/6534117-rabota-na-platformakh-bez-garantiy-kak-zashchitit-pochti-million-kazakhstantsev.html&gt; accessed 26 November 2026</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==========================================
+         СТРАНИЦА 4: PLATFORM WORKERS (workers.html)
+    =========================================== -->
+    <div id="page-workers" class="spa-page paper-view">
+        <section class="hero-section">
+            <h1>Stakeholder Analysis of Platform Workers</h1>
+        </section>
+
+        <section class="content-layout">
+            <aside class="toc-column">
+                <div class="text-container toc-box">
+                    <h2>Contents</h2>
+                    <hr style="width:70%;height:3px;border-width:0;color:black;background-color:black">
+                    <div class="toc-links">
+                        <a href="#wrk-intro" data-anchor="wrk-intro">01. Demands</a>
+                        <a href="#wrk-second" data-anchor="wrk-second">02. Strikes</a>
+                        <hr style="width:70%;height:3px;border-width:0;color:black;background-color:black">
+                        <a href="#wrk-footnotes" data-anchor="wrk-footnotes">Footnotes</a>
+                    </div>
+                </div>
+            </aside>
+
+            <div class="paper-column">
+                <div class="text-container">
+                    <p class="titlespan">
+                        Posted by: someone@someone.com
+                    </p>
+
+                    <p id="wrk-intro">Platform workers insist on treating them as employees and providing respective benefits. They state that their current “self-employed” status entails numerous vulnerabilities, such as lack of legal and social protection, as well as immense travel expenses.¹ Platform workers are also dissatisfied with the fact that platform employment is regulated under civil law. They claim that this enables platforms to make unilateral decisions, such as unjustified account suspensions or arbitrary salary reductions.</p>
+
+                    <p>Therefore, platform workers believe that concluding employment contracts and receiving the status of an employee would mitigate the present issues. They are only afraid that employment contracts would entail higher taxes, which would reduce their net earnings. However, the workers refuse to compromise with lower pay to secure social protection. In a commentary to InformBuro, they say they want platforms themselves to cover all taxes, alongside other benefits, like a real employer.²</p>
+
+                    <p id="wrk-second">To pursue their goal, platform workers hold strikes. “We need to push platforms to treat us as employees, pay our taxes and other contributions…” said a courier during a Glovo strike in 2021.³ To make platforms enter the dialogue, they were ready to block the roads surrounding Glovo’s headquarters, during a particularly active demonstration.⁴ Many platform workers also complain about account suspensions after protests, which according to them, effectively deprives them of work.</p>
+
+                    <hr style="height:3px;border-width:0;color:black;background-color:black">
+
+                    <div class="footnote-div" id="wrk-footnotes">
+                        <p>¹ Dmitry Mazorenko, ‘Kazakhstani couriers against the antisocial economy’ <i>Vlast</i> (16 Jul 2021) &lt;https://vlast.kz/jekonomika/45871-kazahstanskie-kurery-protiv-antisocialnoj-ekonomiki.html&gt; accessed 26 Oct 2026.</p>
+                        <p>² Ademi Yestayeva, ‘Kazakhstani taxi drivers and couriers demand to be granted employee status, not partner status’ <i>Informburo</i> (2 Jun 2022) &lt;https://informburo.kz/novosti/kazaxstanskie-taksisty-i-kurery-trebuyut-poluceniya-statusa-rabotnikov-a-ne-partnyorov&gt; accessed 26 Oct 2026.</p>
+                        <p>³ Vlast (n 1).</p>
+                        <p>⁴ ‘Four dead, 500 injured: Glovo couriers go on strike in Almaty’ <i>Forbes</i> (7 Jul 2021) &lt;https://forbes.kz/articles/chetvero_pogibli_500_postradali_kureryi_glovo_obyyasnili_zabastovku_v_almatyi_chitat_dalee_https_rusputnikkz_society_20210707_17548457_bolee-80-kurerov-glovo-bastuyut-v-almatyhtml?hl=ru-RU&gt; accessed 26 Oct 2026.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==========================================
+         СТРАНИЦА 5: PLATFORMS (platforms.html)
+    =========================================== -->
+    <div id="page-platforms" class="spa-page paper-view">
+        <section class="hero-section">
+            <h1>Stakeholder Analysis of Platforms</h1>
+        </section>
+
+        <section class="content-layout">
+            <aside class="toc-column">
+                <div class="text-container toc-box">
+                    <h2>Contents</h2>
+                    <hr style="width:70%;height:3px;border-width:0;color:black;background-color:black">
+                    <div class="toc-links">
+                        <a href="#plt-intro" data-anchor="plt-intro">01. Platforms on employment</a>
+                        <a href="#plt-second" data-anchor="plt-second">02. Platforms on strikes</a>
+                        <hr style="width:70%;height:3px;border-width:0;color:black;background-color:black">
+                        <a href="#plt-footnotes" data-anchor="plt-footnotes">Footnotes</a>
+                    </div>
+                </div>
+            </aside>
+
+            <div class="paper-column">
+                <div class="text-container">
+                    <p class="titlespan">
+                        Posted by: someone@someone.com
+                    </p>
+
+                    <p id="plt-intro">Platforms argue that it is not feasible for them to regard their workers as employees. According to platforms, they cannot conclude employment contracts with platform workers, as the current legislation leaves platform employment out of scope of the labor law.¹ They also think that the nature of this work, meaning freedom to choose orders and absence of a fixed schedule does not allow them to be considered real employees.</p>
+
+                    <p>Platforms further state that covering requested benefits for hundreds of thousands of platform workers would be costly. They maintain that undertaking to pay taxes and insurances for workers would greatly reduce their profit margins and viability of their business. So, they argue that to accommodate these costs, they would have to decrease salaries for platform workers and increase the final price for the client.</p>
+
+                    <p id="plt-second">Platforms are also aware of the current dissatisfaction of workers, yet they think striking is not the best way to negotiate. Representatives of Glovo, in their official response, say that Striking was not necessary, as they had office hours for couriers to come and express their concerns individually.² They further elaborate that platforms remain paralyzed during strikes, as many workers refuse to accept orders. Furthermore, platforms view the issues raised by platform workers as inherent risks of platform employment as such. According to them, platform workers have voluntarily accepted terms they complain about when signing their contracts with platforms. Additionally, platforms like Wolt denied blocking accounts of protesting couriers, in their official statement.³</p>
+
+                    <hr style="height:3px;border-width:0;color:black;background-color:black">
+
+                    <div class="footnote-div" id="plt-footnotes">
+                        <p>¹ Social Code of the Republic of Kazakhstan, Law No 224-VII of 20 April 2023, art 102.</p>
+                        <p>² ‘Four dead, 500 injured: Glovo couriers go on strike in Almaty’ <i>Forbes</i> (7 Jul 2021) &lt;https://forbes.kz/articles/chetvero_pogibli_500_postradali_kureryi_glovo_obyyasnili_zabastovku_v_almatyi_chitat_dalee_https_rusputnikkz_society_20210707_17548457_bolee-80-kurerov-glovo-bastuyut-v-almatyhtml?hl=ru-RU&gt; accessed 26 Oct 2026.</p>
+                        <p>³ Dmitry Mazorenko, ‘Wolt's head office stated that there were no strike participants among the blocked couriers.’ <i>Vlast</i> (16 May 2021) &lt;https://vlast.kz/novosti/45050-v-golovnom-ofise-wolt-zaavili-cto-sredi-zablokirovannyh-kurerov-ne-bylo-ucastnikov-zabastovki.html&gt; accessed 25 Nov 2026.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==========================================
+         СТРАНИЦА 6: LEGISLATORS (legislators.html)
+    =========================================== -->
+    <div id="page-legislators" class="spa-page paper-view">
+        <section class="hero-section">
+            <h1>Stakeholder Analysis of Legislators</h1>
+        </section>
+
+        <section class="content-layout">
+            <aside class="toc-column">
+                <div class="text-container toc-box">
+                    <h2>Contents</h2>
+                    <hr style="width:70%;height:3px;border-width:0;color:black;background-color:black">
+                    <div class="toc-links">
+                        <a href="#leg-intro" data-anchor="leg-intro">01. About workers</a>
+                        <a href="#leg-second" data-anchor="leg-second">02. About platforms</a>
+                        <hr style="width:70%;height:3px;border-width:0;color:black;background-color:black">
+                        <a href="#leg-footnotes" data-anchor="leg-footnotes">Footnotes</a>
+                    </div>
+                </div>
+            </aside>
+
+            <div class="paper-column">
+                <div class="text-container">
+                    <p class="titlespan">
+                        Posted by: someone@someone.com
+                    </p>
+
+                    <p id="leg-intro">The legislators' interest in this question is to maintain balance between rights of platform workers and profitability of platforms.¹ In this regard, the legislators do not see employment relations in platform employment.² Furthermore, they do not consider platform workers as employees in the sense of labor law.</p>
+
+                    <p>Nonetheless, the legislators recognize the issues platform workers face. A senate member, Beibigul Zheksenbai, has proposed a bill that would provide them with collective insurance and protection against arbitrary decisions of platforms.³ As KazInform reports, a similar bill was proposed, also considering questions of their vacation, sick leaves, and medical security.⁴ The legislators view issues raised by platform workers demanding reforms and are still discussing possible solutions.</p>
+
+                    <p id="leg-second">As for the platforms, the legislators view them as digital intermediaries, rather than standard employers.⁵ However, they recognize the impact that platforms have on the growth of the economy and access to labor for a vast amount of citizens. For this reason, they expect platforms to provide transparency for their unilateral decisions and storage of personal information, as well as to cooperate with state authorities in various aspects.</p>
+
+                    <p>To achieve this, the legislators are currently discussing potential new laws that would require platforms to closely cooperate with governmental agencies in tax administration, protection of personal data and many more, Liter.kz reports.⁶ The legislators further want to establish accountability of platforms for any disruption in their services, as many workers are dependent on the functioning of platforms.⁷</p>
+
+                    <hr style="height:3px;border-width:0;color:black;background-color:black">
+
+                    <div class="footnote-div" id="leg-footnotes">
+                        <p>¹ Yelena Kovalchuk, ‘How will the platform employment market change in Kazakhstan?’ <i>DKNews</i> (1 Aug 2026) &lt;https://dknews.kz/ru/v-strane/399198-kak-izmenitsya-rynok-platformennoy-zanyatosti-v&gt; accessed 26 Oct 2026.</p>
+                        <p>² ‘The Kazakh government has refused to recognize couriers and taxi drivers on platforms as employees’ <i>Factum</i> (25 May 2026) &lt;https://factum.kz/2026/127962/?hl=ru-RU&gt; accessed 26 Oct 2026.</p>
+                        <p>³ Rabiga Duysengulova, ‘Five powerful bonuses: Kazakhstan stands up for couriers and taxi drivers’ <i>Tengrinews</i> (16 Apr 2026) &lt;https://tengrinews.kz/kazakhstan_news/pyat-moschnyih-bonusov-kazahstane-vstupilis-kurerov-597226/&gt; accessed 26 Oct 2026.</p>
+                        <p>⁴ ‘A bill protecting the rights of couriers and taxi drivers will be introduced in Kazakhstan’ <i>Kazinform</i> (13 Feb 2024) &lt;https://www.inform.kz/ru/zashishayushiy-prava-kurerov-i-taksistov-zakonoproekt-poyavitsya-v-kazahstane-3786a4&gt; accessed 26 Oct 2026.</p>
+                        <p>⁵ Sabina Sholakhova, 'Almost a Million Workers: "Adilet" Discussed the Future of Platform Employment' <i>Liter.kz</i> (17 Nov 2026) &lt;https://liter.kz/pochti-million-rabotnikov-v-dilet-obsudili-budushchee-platformennoi-zaniatosti-1794919565/&gt; accessed 22 November 2026.</p>
+                        <p>⁶ Liter.kz (n 5).</p>
+                        <p>⁷ Liter.kz (n 5).</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==========================================
+         ДОПОЛНИТЕЛЬНАЯ СТРАНИЦА: FURTHER READING
+    =========================================== -->
+    <div id="page-reading" class="spa-page">
+        <section class="placeholder-section">
+            <div class="placeholder-card">
+                <h1>Further Reading</h1>
+                <p>Additional scholarly literature and statutory sources on platform employment in Kazakhstan can be placed here.</p>
+                <button class="back-btn" data-route="/">← Back to Overview</button>
+            </div>
+        </section>
+    </div>
+
+</main>
+
+<script>
+/* ===================================
+   1. ЕДИНОЕ ВИДЕО И SPA РОУТЕР
+=================================== */
+const vid = document.getElementById("myVideo");
+const pages = document.querySelectorAll(".spa-page");
+const navLinks = document.querySelectorAll(".nav-links a");
+
+const routeToPageId = {
+    "/": "page-overview",
+    "/inquiry": "page-inquiry",
+    "/argument": "page-argument",
+    "/platform-workers": "page-workers",
+    "/platforms": "page-platforms",
+    "/legislators": "page-legislators",
+    "/reading": "page-reading"
+};
+
+let currentRoute = "/";
+
+function navigateTo(route, updateHash = true) {
+    if (!route || !routeToPageId[route]) route = "/";
+    currentRoute = route;
+
+    if (updateHash) {
+        window.location.hash = route === "/" ? "" : "#" + route;
+    }
+
+    pages.forEach(p => p.classList.remove("active"));
+    document.body.classList.remove("mode-paper");
+
+    navLinks.forEach(a => {
+        a.classList.toggle("active-route", a.dataset.route === route);
+    });
+
+    const targetPage = document.getElementById(routeToPageId[route]);
+    if (targetPage) {
+        targetPage.classList.add("active");
+    }
+
+    if (route === "/" || route === "/reading") {
+        if (vid) vid.playbackRate = 1.0;
+    } else {
+        document.body.classList.add("mode-paper");
+        if (vid) vid.playbackRate = 0.5;
+    }
+
+    window.scrollTo({ top: 0, behavior: "instant" });
+    requestUpdate();
+}
+
+// Клики по элементам с data-route (логотип, карточки, посты, ссылки в навбаре)
+document.addEventListener("click", (e) => {
+    const routeEl = e.target.closest("[data-route]");
+    if (routeEl) {
+        e.preventDefault();
+        navigateTo(routeEl.dataset.route);
+        return;
+    }
+
+    // Плавный скролл к якорям внутри активной статьи
+    const anchorEl = e.target.closest("[data-anchor]");
+    if (anchorEl) {
+        e.preventDefault();
+        const target = document.getElementById(anchorEl.dataset.anchor);
+        if (target) {
+            target.scrollIntoView({ behavior: "smooth", block: "start" });
+            setTimeout(requestUpdate, 120);
+        }
+    }
+});
+
+window.addEventListener("hashchange", () => {
+    const hashRoute = window.location.hash.replace(/^#/, "") || "/";
+    if (hashRoute !== currentRoute) {
+        navigateTo(hashRoute, false);
+    }
+});
+
+/* ===================================
+   2. ИНТЕРАКТИВ КАРТОЧЕК НА OVERVIEW
+=================================== */
+function toggleReaction(btn) {
+    btn.classList.toggle("active");
+}
+
+function copyShareLink() {
+    if (navigator.clipboard) {
+        navigator.clipboard.writeText(window.location.href).catch(() => {});
+    }
+}
+
+function submitComment(e) {
+    e.preventDefault();
+    const input = e.target.querySelector("input");
+    if (input && input.value.trim()) {
+        input.value = "";
+        input.placeholder = "Comment added!";
+        setTimeout(() => {
+            input.placeholder = "Comment...";
+        }, 1800);
+    }
+}
+
+/* ===================================
+   3. SCROLL ANIMATIONS + STICKY TOC
+=================================== */
+const scrollItems = document.querySelectorAll("#page-overview .scroll-fade-item");
+let ticking = false;
+
+function clamp(value, min, max) {
+    return Math.min(Math.max(value, min), max);
+}
+
+function updateTocPosition(activePage) {
+    const tocColumn = activePage.querySelector(".toc-column");
+    const tocBox = activePage.querySelector(".toc-box");
+    const paperColumn = activePage.querySelector(".paper-column");
+
+    if (!tocColumn || !tocBox || !paperColumn) return;
+
+    if (window.innerWidth <= 650) {
+        tocBox.style.transform = "none";
+        return;
+    }
+
+    const topOffset = 120;
+    const columnRect = tocColumn.getBoundingClientRect();
+    const paperRect = paperColumn.getBoundingClientRect();
+    const boxHeight = tocBox.offsetHeight;
+
+    const desiredOffset = topOffset - columnRect.top;
+    const maxOffset = Math.max(0, paperRect.bottom - columnRect.top - boxHeight);
+    const offset = clamp(desiredOffset, 0, maxOffset);
+
+    tocBox.style.transform = `translateY(${offset}px)`;
+}
+
+function updateScrollEffects() {
+    const viewportHeight = window.innerHeight;
+
+    // 1. Анимация карточек и заголовков на главной (#page-overview)
+    if (document.getElementById("page-overview").classList.contains("active")) {
+        const overviewZone = viewportHeight * 0.5;
+        const minScale = 0.9;
+
+        scrollItems.forEach((item) => {
+            const rect = item.getBoundingClientRect();
+            const elementCenter = rect.top + rect.height / 2;
+            let progress = 1;
+
+            if (elementCenter < overviewZone) {
+                progress = Math.max(0, elementCenter / overviewZone);
+            } else if (elementCenter > viewportHeight - overviewZone) {
+                const distanceFromBottom = viewportHeight - elementCenter;
+                progress = Math.max(0, distanceFromBottom / overviewZone);
+            }
+
+            const currentScale = minScale + (1 - minScale) * progress;
+            const currentOpacity = Math.min(1, progress * 2);
+
+            item.style.transform = `scale(${currentScale})`;
+            item.style.opacity = currentOpacity;
+        });
+    }
+
+    // 2. Плавное фиксирование Contents для активной страницы статьи / стейкхолдера
+    const activePaperPage = document.querySelector(".spa-page.paper-view.active");
+    if (activePaperPage) {
+        updateTocPosition(activePaperPage);
+    }
+
+    ticking = false;
+}
+
+function requestUpdate() {
+    if (!ticking) {
+        window.requestAnimationFrame(updateScrollEffects);
+        ticking = true;
+    }
+}
+
+window.addEventListener("scroll", requestUpdate, { passive: true });
+window.addEventListener("resize", requestUpdate);
+
+// Инициализация
+const initialRoute = window.location.hash.replace(/^#/, "") || "/";
+navigateTo(initialRoute, false);
+</script>
+
+</body>
+</html>
